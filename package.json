@@ -1,0 +1,50 @@
+{
+  "name": "@plylang/strings",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/algosail/ply-strings.git"
+  },
+  "files": [
+    "dist",
+    "foreign"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "plylang build --exports",
+    "test": "plylang test",
+    "doc": "plylang docs --out README.md"
+  },
+  "ply": {
+    "source": "src",
+    "foreign": "foreign",
+    "out": "dist",
+    "entry": "Strings",
+    "language": 2
+  },
+  "devDependencies": {
+    "@plylang/plylang": "^2.0.6"
+  },
+  "dependencies": {
+    "@plylang/maybe": "1.0.0",
+    "@plylang/prelude": "2.0.0"
+  },
+  "exports": {
+    ".": {
+      "ply": "./dist/Strings.d.ply",
+      "import": "./dist/Strings.js"
+    },
+    "./Strings": {
+      "ply": "./dist/Strings.d.ply",
+      "import": "./dist/Strings.js"
+    }
+  },
+  "description": "Unicode-aware string utilities for Ply"
+}
