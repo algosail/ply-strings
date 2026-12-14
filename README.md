@@ -4,7 +4,7 @@ String operations: prefix/suffix checks, trimming, padding, splitting, slicing, 
 
 ### Words
 
-#### `.length ( Str -- Num ) ::`
+#### `.def length ( Str -- Num ) ;`
 
 Number of UTF-16 code units in the string.
 
@@ -13,7 +13,7 @@ Number of UTF-16 code units in the string.
 "" length       ' => 0
 ```
 
-#### `.isEmpty ( Str -- Bool ) ::`
+#### `.def isEmpty ( Str -- Bool ) ;`
 
 True when the string is empty.
 
@@ -22,7 +22,7 @@ True when the string is empty.
 "a" isEmpty  ' => false
 ```
 
-#### `.contains ( Str Str -- Bool ) ::`
+#### `.def contains ( Str Str -- Bool ) ;`
 
 True when the lower string contains the upper substring.
 
@@ -31,7 +31,7 @@ True when the lower string contains the upper substring.
 "hello world" "mars" contains   ' => false
 ```
 
-#### `.startsWith ( Str Str -- Bool ) ::`
+#### `.def startsWith ( Str Str -- Bool ) ;`
 
 True when the lower string starts with the upper prefix.
 
@@ -40,7 +40,7 @@ True when the lower string starts with the upper prefix.
 "foobar" "bar" startsWith  ' => false
 ```
 
-#### `.endsWith ( Str Str -- Bool ) ::`
+#### `.def endsWith ( Str Str -- Bool ) ;`
 
 True when the lower string ends with the upper suffix.
 
@@ -49,7 +49,7 @@ True when the lower string ends with the upper suffix.
 "foobar" "foo" endsWith  ' => false
 ```
 
-#### `.split ( Str Str -- ( Array Str ) ) ::`
+#### `.def split ( Str Str -- ( Array Str ) ) ;`
 
 Splits the lower string on every occurrence of the upper delimiter.
 
@@ -57,7 +57,7 @@ Splits the lower string on every occurrence of the upper delimiter.
 "a,b,c" "," split  ' => < "a" "b" "c" >
 ```
 
-#### `.stripPrefix ( Str Str -- ( Maybe Str ) ) ::`
+#### `.def stripPrefix ( Str Str -- ( Maybe Str ) ) ;`
 
 Removes the upper prefix from the lower string, returning Nothing if absent.
 
@@ -66,7 +66,7 @@ Removes the upper prefix from the lower string, returning Nothing if absent.
 "foobar" "baz" stripPrefix  ' => Nothing
 ```
 
-#### `.stripSuffix ( Str Str -- ( Maybe Str ) ) ::`
+#### `.def stripSuffix ( Str Str -- ( Maybe Str ) ) ;`
 
 Removes the upper suffix from the lower string, returning Nothing if absent.
 
@@ -75,7 +75,7 @@ Removes the upper suffix from the lower string, returning Nothing if absent.
 "foobar" "baz" stripSuffix  ' => Nothing
 ```
 
-#### `.toLower ( Str -- Str ) ::`
+#### `.def toLower ( Str -- Str ) ;`
 
 Converts the string to lowercase.
 
@@ -83,7 +83,7 @@ Converts the string to lowercase.
 "AbC" toLower  ' => "abc"
 ```
 
-#### `.toUpper ( Str -- Str ) ::`
+#### `.def toUpper ( Str -- Str ) ;`
 
 Converts the string to uppercase.
 
@@ -91,7 +91,7 @@ Converts the string to uppercase.
 "AbC" toUpper  ' => "ABC"
 ```
 
-#### `.trim ( Str -- Str ) ::`
+#### `.def trim ( Str -- Str ) ;`
 
 Trims leading and trailing whitespace.
 
@@ -99,7 +99,7 @@ Trims leading and trailing whitespace.
 "  hi \n" trim  ' => "hi"
 ```
 
-#### `.trimStart ( Str -- Str ) ::`
+#### `.def trimStart ( Str -- Str ) ;`
 
 Trims leading whitespace.
 
@@ -107,7 +107,7 @@ Trims leading whitespace.
 "  \t\nhi  " trimStart  ' => "hi  "
 ```
 
-#### `.trimEnd ( Str -- Str ) ::`
+#### `.def trimEnd ( Str -- Str ) ;`
 
 Trims trailing whitespace.
 
@@ -115,7 +115,7 @@ Trims trailing whitespace.
 "  hi \t\n" trimEnd  ' => "  hi"
 ```
 
-#### `.padStart ( Str Num Str -- Str ) ::`
+#### `.def padStart ( Str Num Str -- Str ) ;`
 
 Pads the start of the string with the pad string up to targetLength code units.
 
@@ -123,7 +123,7 @@ Pads the start of the string with the pad string up to targetLength code units.
 "5" 3 "0" padStart  ' => "005"
 ```
 
-#### `.padEnd ( Str Num Str -- Str ) ::`
+#### `.def padEnd ( Str Num Str -- Str ) ;`
 
 Pads the end of the string with the pad string up to targetLength code units.
 
@@ -131,7 +131,7 @@ Pads the end of the string with the pad string up to targetLength code units.
 "5" 3 "0" padEnd  ' => "500"
 ```
 
-#### `.repeat ( Str Num -- Str ) ::`
+#### `.def repeat ( Str Num -- Str ) ;`
 
 Repeats the string count times; returns empty string for non-integer or non-positive counts.
 
@@ -140,7 +140,7 @@ Repeats the string count times; returns empty string for non-integer or non-posi
 "ab" 0 repeat  ' => ""
 ```
 
-#### `.slice ( Str Num Num -- Str ) ::`
+#### `.def slice ( Str Num Num -- Str ) ;`
 
 Returns the substring from start (inclusive) to end (exclusive).
 
@@ -148,7 +148,7 @@ Returns the substring from start (inclusive) to end (exclusive).
 "hello" 1 4 slice  ' => "ell"
 ```
 
-#### `.take ( Str Num -- Str ) ::`
+#### `.def take ( Str Num -- Str ) ;`
 
 Keeps the first n code units of the string.
 
@@ -156,7 +156,7 @@ Keeps the first n code units of the string.
 "hello" 2 take  ' => "he"
 ```
 
-#### `.skip ( Str Num -- Str ) ::`
+#### `.def skip ( Str Num -- Str ) ;`
 
 Drops the first n code units of the string.
 
@@ -164,7 +164,7 @@ Drops the first n code units of the string.
 "hello" 2 skip  ' => "llo"
 ```
 
-#### `.splitAt ( Str Num -- Str Str ) ::`
+#### `.def splitAt ( Str Num -- Str Str ) ;`
 
 Splits the string at code-unit index into prefix (lower) and suffix (upper).
 
@@ -172,7 +172,7 @@ Splits the string at code-unit index into prefix (lower) and suffix (upper).
 "hello" 2 splitAt  ' => "he" "llo"
 ```
 
-#### `.takeWhile ( Str ( Str -- Bool ) -- Str ) ::`
+#### `.def takeWhile ( Str ( Str -- Bool ) -- Str ) ;`
 
 Keeps the longest leading prefix of Unicode characters satisfying the predicate.
 
@@ -181,7 +181,7 @@ Keeps the longest leading prefix of Unicode characters satisfying the predicate.
 "😀😀a😀" [ "😀" equal ] takeWhile    ' => "😀😀"
 ```
 
-#### `.skipWhile ( Str ( Str -- Bool ) -- Str ) ::`
+#### `.def skipWhile ( Str ( Str -- Bool ) -- Str ) ;`
 
 Drops the longest leading prefix of Unicode characters satisfying the predicate.
 
@@ -190,7 +190,7 @@ Drops the longest leading prefix of Unicode characters satisfying the predicate.
 "😀😀a😀" [ "😀" equal ] skipWhile    ' => "a😀"
 ```
 
-#### `.lines ( Str -- ( Array Str ) ) ::`
+#### `.def lines ( Str -- ( Array Str ) ) ;`
 
 Splits the string on LF or CRLF line endings; returns an empty array for an empty string.
 
@@ -199,7 +199,7 @@ Splits the string on LF or CRLF line endings; returns an empty array for an empt
 "" lines         ' => <>
 ```
 
-#### `.words ( Str -- ( Array Str ) ) ::`
+#### `.def words ( Str -- ( Array Str ) ) ;`
 
 Splits the string on whitespace, filtering out empty strings.
 
@@ -208,7 +208,7 @@ Splits the string on whitespace, filtering out empty strings.
 "" words               ' => <>
 ```
 
-#### `.charAt ( Str Num -- ( Maybe Str ) ) ::`
+#### `.def charAt ( Str Num -- ( Maybe Str ) ) ;`
 
 Safe code-unit lookup at index.
 
@@ -217,7 +217,7 @@ Safe code-unit lookup at index.
 "hello" 9 charAt  ' => Nothing
 ```
 
-#### `.indexOf ( Str Str -- ( Maybe Num ) ) ::`
+#### `.def indexOf ( Str Str -- ( Maybe Num ) ) ;`
 
 First index of the upper substring in the lower string.
 
@@ -226,7 +226,7 @@ First index of the upper substring in the lower string.
 "banana" "xy" indexOf  ' => Nothing
 ```
 
-#### `.indexOfFrom ( Str Str Num -- ( Maybe Num ) ) ::`
+#### `.def indexOfFrom ( Str Str Num -- ( Maybe Num ) ) ;`
 
 First index of the middle substring in the lower string starting at or after startIndex.
 
@@ -235,7 +235,7 @@ First index of the middle substring in the lower string starting at or after sta
 "banana" "na" 5 indexOfFrom  ' => Nothing
 ```
 
-#### `.lastIndexOf ( Str Str -- ( Maybe Num ) ) ::`
+#### `.def lastIndexOf ( Str Str -- ( Maybe Num ) ) ;`
 
 Last index of the upper substring in the lower string.
 
@@ -244,7 +244,7 @@ Last index of the upper substring in the lower string.
 "banana" "xy" lastIndexOf  ' => Nothing
 ```
 
-#### `.reverse ( Str -- Str ) ::`
+#### `.def reverse ( Str -- Str ) ;`
 
 Reverses the string by Unicode code points.
 
@@ -252,7 +252,7 @@ Reverses the string by Unicode code points.
 "abc" reverse  ' => "cba"
 ```
 
-#### `.replace ( Str Str Str -- Str ) ::`
+#### `.def replace ( Str Str Str -- Str ) ;`
 
 Replaces the first occurrence of the middle substring with the top string.
 
@@ -260,7 +260,7 @@ Replaces the first occurrence of the middle substring with the top string.
 "a,b,c" "," "-" replace  ' => "a-b,c"
 ```
 
-#### `.replaceAll ( Str Str Str -- Str ) ::`
+#### `.def replaceAll ( Str Str Str -- Str ) ;`
 
 Replaces every occurrence of the middle substring with the top string.
 
@@ -268,7 +268,7 @@ Replaces every occurrence of the middle substring with the top string.
 "a,b,c" "," "-" replaceAll  ' => "a-b-c"
 ```
 
-#### `.joinWith ( ( Array Str ) Str -- Str ) ::`
+#### `.def joinWith ( ( Array Str ) Str -- Str ) ;`
 
 Joins an array of strings with the given separator.
 
@@ -276,7 +276,7 @@ Joins an array of strings with the given separator.
 < "a" "b" "c" > "-" joinWith  ' => "a-b-c"
 ```
 
-#### `.firstCodePoint ( Str -- Num ) ::`
+#### `.def firstCodePoint ( Str -- Num ) ;`
 
 First Unicode code point of the string, or 0 when empty.
 
@@ -285,7 +285,7 @@ First Unicode code point of the string, or 0 when empty.
 "" firstCodePoint   ' => 0
 ```
 
-#### `.toChars ( Str -- ( Array Str ) ) ::`
+#### `.def toChars ( Str -- ( Array Str ) ) ;`
 
 Splits the string into Unicode code-point strings.
 
@@ -293,7 +293,7 @@ Splits the string into Unicode code-point strings.
 "a漢b" toChars  ' => < "a" "漢" "b" >
 ```
 
-#### `.fromCodePoint ( Num -- Str ) ::`
+#### `.def fromCodePoint ( Num -- Str ) ;`
 
 Builds a single-code-point string, or empty string when out of range.
 
@@ -302,7 +302,7 @@ Builds a single-code-point string, or empty string when out of range.
 -1 fromCodePoint  ' => ""
 ```
 
-#### `.toCodePoints ( Str -- ( Array Num ) ) ::`
+#### `.def toCodePoints ( Str -- ( Array Num ) ) ;`
 
 Splits the string into an array of Unicode code points.
 
@@ -310,7 +310,7 @@ Splits the string into an array of Unicode code points.
 "a漢😀" toCodePoints  ' => < 97 28450 128512 >
 ```
 
-#### `.fromCodePoints ( ( Array Num ) -- Str ) ::`
+#### `.def fromCodePoints ( ( Array Num ) -- Str ) ;`
 
 Builds a string from an array of valid Unicode code points.
 

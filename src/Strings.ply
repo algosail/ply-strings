@@ -1,178 +1,196 @@
 '' String operations: prefix/suffix checks, trimming, padding, splitting, slicing, search, replacement, and Unicode code-point helpers.
 
-(
-  length, isEmpty, contains, startsWith, endsWith, split, stripPrefix, stripSuffix,
-  toLower, toUpper, trim, trimStart, trimEnd, padStart, padEnd, repeat,
-  slice, take, skip, splitAt, takeWhile, skipWhile, lines, words,
-  charAt, indexOf, indexOfFrom, lastIndexOf, reverse, replace, replaceAll, joinWith,
-  firstCodePoint, toChars, fromCodePoint, toCodePoints, fromCodePoints
-) @
-
-"@plylang/prelude" ( equal, concat, fold, intercalate, max, reject, reverse .reverseArr ) ~
-"@plylang/maybe" ( Maybe, Just, Nothing ) ~
+.use "@plylang/prelude" equal concat fold intercalate max reject reverse .reverseArr ;
+.use "@plylang/maybe" Maybe Just Nothing ;
 
 '' Number of UTF-16 code units in the string.
-.length ( Str -- Num ) [ str_length ] ::
+..def length ( Str -- Num ) str_length ;
 
-.str_length ( Str -- Num ) **
+.foreign str_length ( Str -- Num ) ;
 
-"length" < 5 > [ "hello" length ] ??
-"length empty" < 0 > [ "" length ] ??
+.example "length" < 5 > "hello" length ;
+
+.example "length empty" < 0 > "" length ;
 
 '' True when the string is empty.
-.isEmpty ( Str -- Bool ) [ length 0 equal ] ::
+..def isEmpty ( Str -- Bool ) length 0 equal ;
 
-"isEmpty empty" < true > [ "" isEmpty ] ??
-"isEmpty non-empty" < false > [ "a" isEmpty ] ??
+.example "isEmpty empty" < true > "" isEmpty ;
+
+.example "isEmpty non-empty" < false > "a" isEmpty ;
 
 '' True when the lower string contains the upper substring.
-.contains ( Str Str -- Bool ) [ str_contains ] ::
+..def contains ( Str Str -- Bool ) str_contains ;
 
-.str_contains ( Str Str -- Bool ) **
+.foreign str_contains ( Str Str -- Bool ) ;
 
-"contains hit" < true > [ "hello world" "world" contains ] ??
-"contains miss" < false > [ "hello world" "mars" contains ] ??
+.example "contains hit" < true > "hello world" "world" contains ;
+
+.example "contains miss" < false > "hello world" "mars" contains ;
 
 '' True when the lower string starts with the upper prefix.
-.startsWith ( Str Str -- Bool ) [ str_starts_with ] ::
+..def startsWith ( Str Str -- Bool ) str_starts_with ;
 
-.str_starts_with ( Str Str -- Bool ) **
+.foreign str_starts_with ( Str Str -- Bool ) ;
 
-"startsWith hit" < true > [ "foobar" "foo" startsWith ] ??
-"startsWith miss" < false > [ "foobar" "bar" startsWith ] ??
-"startsWith empty prefix" < true > [ "foobar" "" startsWith ] ?
-"startsWith empty string" < false > [ "" "a" startsWith ] ?
+.example "startsWith hit" < true > "foobar" "foo" startsWith ;
+
+.example "startsWith miss" < false > "foobar" "bar" startsWith ;
+
+.test "startsWith empty prefix" < true > "foobar" "" startsWith ;
+
+.test "startsWith empty string" < false > "" "a" startsWith ;
 
 '' True when the lower string ends with the upper suffix.
-.endsWith ( Str Str -- Bool ) [ str_ends_with ] ::
+..def endsWith ( Str Str -- Bool ) str_ends_with ;
 
-.str_ends_with ( Str Str -- Bool ) **
+.foreign str_ends_with ( Str Str -- Bool ) ;
 
-"endsWith hit" < true > [ "foobar" "bar" endsWith ] ??
-"endsWith miss" < false > [ "foobar" "foo" endsWith ] ??
-"endsWith empty suffix" < true > [ "foobar" "" endsWith ] ?
-"endsWith empty string" < false > [ "" "a" endsWith ] ?
+.example "endsWith hit" < true > "foobar" "bar" endsWith ;
+
+.example "endsWith miss" < false > "foobar" "foo" endsWith ;
+
+.test "endsWith empty suffix" < true > "foobar" "" endsWith ;
+
+.test "endsWith empty string" < false > "" "a" endsWith ;
 
 '' Splits the lower string on every occurrence of the upper delimiter.
-.split ( Str Str -- ( Array Str ) ) [ str_split ] ::
+..def split ( Str Str -- ( Array Str ) ) str_split ;
 
-.str_split ( Str Str -- ( Array Str ) ) **
+.foreign str_split ( Str Str -- ( Array Str ) ) ;
 
-"split" < < "a" "b" "c" > > [ "a,b,c" "," split ] ??
+.example "split" < < "a" "b" "c" > > "a,b,c" "," split ;
 
 '' Removes the upper prefix from the lower string, returning Nothing if absent.
-.stripPrefix ( Str Str -- ( Maybe Str ) ) [ [ Just ] Nothing str_strip_prefix ] ::
+..def stripPrefix ( Str Str -- ( Maybe Str ) ) [ Just ] Nothing str_strip_prefix ;
 
-.str_strip_prefix ( Str Str ( Str -- a ) a -- a ) **
+.foreign str_strip_prefix ( Str Str ( Str -- a ) a -- a ) ;
 
-"stripPrefix hit" < "bar" Just > [ "foobar" "foo" stripPrefix ] ??
-"stripPrefix miss" < Nothing > [ "foobar" "baz" stripPrefix ] ??
+.example "stripPrefix hit" < "bar" Just > "foobar" "foo" stripPrefix ;
+
+.example "stripPrefix miss" < Nothing > "foobar" "baz" stripPrefix ;
 
 '' Removes the upper suffix from the lower string, returning Nothing if absent.
-.stripSuffix ( Str Str -- ( Maybe Str ) ) [ [ Just ] Nothing str_strip_suffix ] ::
+..def stripSuffix ( Str Str -- ( Maybe Str ) ) [ Just ] Nothing str_strip_suffix ;
 
-.str_strip_suffix ( Str Str ( Str -- a ) a -- a ) **
+.foreign str_strip_suffix ( Str Str ( Str -- a ) a -- a ) ;
 
-"stripSuffix hit" < "foo" Just > [ "foobar" "bar" stripSuffix ] ??
-"stripSuffix miss" < Nothing > [ "foobar" "baz" stripSuffix ] ??
+.example "stripSuffix hit" < "foo" Just > "foobar" "bar" stripSuffix ;
+
+.example "stripSuffix miss" < Nothing > "foobar" "baz" stripSuffix ;
 
 '' Converts the string to lowercase.
-.toLower ( Str -- Str ) [ str_to_lower ] ::
+..def toLower ( Str -- Str ) str_to_lower ;
 
-.str_to_lower ( Str -- Str ) **
+.foreign str_to_lower ( Str -- Str ) ;
 
-"toLower" < "abc" > [ "AbC" toLower ] ??
+.example "toLower" < "abc" > "AbC" toLower ;
 
 '' Converts the string to uppercase.
-.toUpper ( Str -- Str ) [ str_to_upper ] ::
+..def toUpper ( Str -- Str ) str_to_upper ;
 
-.str_to_upper ( Str -- Str ) **
+.foreign str_to_upper ( Str -- Str ) ;
 
-"toUpper" < "ABC" > [ "AbC" toUpper ] ??
+.example "toUpper" < "ABC" > "AbC" toUpper ;
 
 '' Trims leading and trailing whitespace.
-.trim ( Str -- Str ) [ str_trim ] ::
+..def trim ( Str -- Str ) str_trim ;
 
-.str_trim ( Str -- Str ) **
+.foreign str_trim ( Str -- Str ) ;
 
-"trim" < "hi" > [ "  hi \n" trim ] ??
+.example "trim" < "hi" > "  hi \n" trim ;
 
 '' Trims leading whitespace.
-.trimStart ( Str -- Str ) [ str_trim_start ] ::
+..def trimStart ( Str -- Str ) str_trim_start ;
 
-.str_trim_start ( Str -- Str ) **
+.foreign str_trim_start ( Str -- Str ) ;
 
-"trimStart" < "hi  " > [ "  \t\nhi  " trimStart ] ??
-"trimStart empty" < "" > [ "" trimStart ] ?
+.example "trimStart" < "hi  " > "  \t\nhi  " trimStart ;
+
+.test "trimStart empty" < "" > "" trimStart ;
 
 '' Trims trailing whitespace.
-.trimEnd ( Str -- Str ) [ str_trim_end ] ::
+..def trimEnd ( Str -- Str ) str_trim_end ;
 
-.str_trim_end ( Str -- Str ) **
+.foreign str_trim_end ( Str -- Str ) ;
 
-"trimEnd" < "  hi" > [ "  hi \t\n" trimEnd ] ??
-"trimEnd empty" < "" > [ "" trimEnd ] ?
+.example "trimEnd" < "  hi" > "  hi \t\n" trimEnd ;
+
+.test "trimEnd empty" < "" > "" trimEnd ;
 
 '' Pads the start of the string with the pad string up to targetLength code units.
-.padStart ( Str Num Str -- Str ) [ str_pad_start ] ::
+..def padStart ( Str Num Str -- Str ) str_pad_start ;
 
-.str_pad_start ( Str Num Str -- Str ) **
+.foreign str_pad_start ( Str Num Str -- Str ) ;
 
-"padStart" < "005" > [ "5" 3 "0" padStart ] ??
-"padStart multi-char" < "xyxya" > [ "a" 5 "xy" padStart ] ?
-"padStart already long" < "hello" > [ "hello" 3 "0" padStart ] ?
-"padStart empty pad" < "5" > [ "5" 3 "" padStart ] ?
+.example "padStart" < "005" > "5" 3 "0" padStart ;
+
+.test "padStart multi-char" < "xyxya" > "a" 5 "xy" padStart ;
+
+.test "padStart already long" < "hello" > "hello" 3 "0" padStart ;
+
+.test "padStart empty pad" < "5" > "5" 3 "" padStart ;
 
 '' Pads the end of the string with the pad string up to targetLength code units.
-.padEnd ( Str Num Str -- Str ) [ str_pad_end ] ::
+..def padEnd ( Str Num Str -- Str ) str_pad_end ;
 
-.str_pad_end ( Str Num Str -- Str ) **
+.foreign str_pad_end ( Str Num Str -- Str ) ;
 
-"padEnd" < "500" > [ "5" 3 "0" padEnd ] ??
-"padEnd multi-char" < "axyxy" > [ "a" 5 "xy" padEnd ] ?
-"padEnd already long" < "hello" > [ "hello" 3 "0" padEnd ] ?
-"padEnd empty pad" < "5" > [ "5" 3 "" padEnd ] ?
+.example "padEnd" < "500" > "5" 3 "0" padEnd ;
+
+.test "padEnd multi-char" < "axyxy" > "a" 5 "xy" padEnd ;
+
+.test "padEnd already long" < "hello" > "hello" 3 "0" padEnd ;
+
+.test "padEnd empty pad" < "5" > "5" 3 "" padEnd ;
 
 '' Repeats the string count times; returns empty string for non-integer or non-positive counts.
-.repeat ( Str Num -- Str ) [ str_repeat ] ::
+..def repeat ( Str Num -- Str ) str_repeat ;
 
-.str_repeat ( Str Num -- Str ) **
+.foreign str_repeat ( Str Num -- Str ) ;
 
-"repeat" < "ababab" > [ "ab" 3 repeat ] ??
-"repeat zero" < "" > [ "ab" 0 repeat ] ??
-"repeat negative" < "" > [ "ab" -2 repeat ] ?
-"repeat non-integer" < "" > [ "ab" 1.5 repeat ] ?
+.example "repeat" < "ababab" > "ab" 3 repeat ;
+
+.example "repeat zero" < "" > "ab" 0 repeat ;
+
+.test "repeat negative" < "" > "ab" -2 repeat ;
+
+.test "repeat non-integer" < "" > "ab" 1.5 repeat ;
 
 '' Returns the substring from start (inclusive) to end (exclusive).
-.slice ( Str Num Num -- Str ) [ str_slice ] ::
+..def slice ( Str Num Num -- Str ) str_slice ;
 
-.str_slice ( Str Num Num -- Str ) **
+.foreign str_slice ( Str Num Num -- Str ) ;
 
-"slice" < "ell" > [ "hello" 1 4 slice ] ??
+.example "slice" < "ell" > "hello" 1 4 slice ;
 
 '' Keeps the first n code units of the string.
-.take ( Str Num -- Str ) [ 0 swap slice ] ::
+..def take ( Str Num -- Str ) 0 swap slice ;
 
-"take" < "he" > [ "hello" 2 take ] ??
+.example "take" < "he" > "hello" 2 take ;
 
 '' Drops the first n code units of the string.
-.skip ( Str Num -- Str ) [ over length slice ] ::
+..def skip ( Str Num -- Str ) over length slice ;
 
-"skip" < "llo" > [ "hello" 2 skip ] ??
+.example "skip" < "llo" > "hello" 2 skip ;
 
 '' Splits the string at code-unit index into prefix (lower) and suffix (upper).
-.splitAt ( Str Num -- Str Str ) [ 0 max dup2 skip [ take ] dip ] ::
+..def splitAt ( Str Num -- Str Str ) 0 max dup2 skip [ take ] dip ;
 
-"splitAt middle" < "he" "llo" > [ "hello" 2 splitAt ] ??
-"splitAt zero" < "" "hello" > [ "hello" 0 splitAt ] ?
-"splitAt past end" < "hello" "" > [ "hello" 10 splitAt ] ?
-"splitAt negative" < "" "hello" > [ "hello" -3 splitAt ] ?
+.example "splitAt middle" < "he" "llo" > "hello" 2 splitAt ;
+
+.test "splitAt zero" < "" "hello" > "hello" 0 splitAt ;
+
+.test "splitAt past end" < "hello" "" > "hello" 10 splitAt ;
+
+.test "splitAt negative" < "" "hello" > "hello" -3 splitAt ;
 
 '' Keeps the longest leading prefix of Unicode characters satisfying the predicate.
-.takeWhile ( Str ( Str -- Bool ) -- Str ) [
-  .State ( State .active Bool .acc Str ) ;
+..def takeWhile ( Str ( Str -- Bool ) -- Str )
+  .data State .active Bool .acc Str ;
 
-  .step ( State Str ( Str -- Bool ) -- State ) [
+  .def step ( State Str ( Str -- Bool ) -- State )
+
     rot dup active>>
     [ [ dupd call ] dip swap
       [ acc>> swap concat true swap State ]
@@ -180,22 +198,27 @@
       if ]
     [ [ drop2 ] dip ]
     if
-  ] ::
+  ;
 
   [ step ] cons [ toChars ] dip true "" State swap fold acc>>
-] ::
+;
 
-"takeWhile prefix" < "aaa" > [ "aaabaa" [ "a" equal ] takeWhile ] ??
-"takeWhile none" < "" > [ "baa" [ "a" equal ] takeWhile ] ?
-"takeWhile all" < "aaa" > [ "aaa" [ "a" equal ] takeWhile ] ?
-"takeWhile empty" < "" > [ "" [ "a" equal ] takeWhile ] ?
-"takeWhile unicode" < "😀😀" > [ "😀😀a😀" [ "😀" equal ] takeWhile ] ??
+.example "takeWhile prefix" < "aaa" > "aaabaa" [ "a" equal ] takeWhile ;
+
+.test "takeWhile none" < "" > "baa" [ "a" equal ] takeWhile ;
+
+.test "takeWhile all" < "aaa" > "aaa" [ "a" equal ] takeWhile ;
+
+.test "takeWhile empty" < "" > "" [ "a" equal ] takeWhile ;
+
+.example "takeWhile unicode" < "😀😀" > "😀😀a😀" [ "😀" equal ] takeWhile ;
 
 '' Drops the longest leading prefix of Unicode characters satisfying the predicate.
-.skipWhile ( Str ( Str -- Bool ) -- Str ) [
-  .State ( State .skipping Bool .acc Str ) ;
+..def skipWhile ( Str ( Str -- Bool ) -- Str )
+  .data State .skipping Bool .acc Str ;
 
-  .step ( State Str ( Str -- Bool ) -- State ) [
+  .def step ( State Str ( Str -- Bool ) -- State )
+
     rot dup skipping>>
     [ [ dupd call ] dip swap
       [ swap drop ]
@@ -203,133 +226,157 @@
       if ]
     [ [ drop ] dip acc>> swap concat false swap State ]
     if
-  ] ::
+  ;
 
   [ step ] cons [ toChars ] dip true "" State swap fold acc>>
-] ::
+;
 
-"skipWhile prefix" < "baa" > [ "aaabaa" [ "a" equal ] skipWhile ] ??
-"skipWhile none" < "baa" > [ "baa" [ "a" equal ] skipWhile ] ?
-"skipWhile all" < "" > [ "aaa" [ "a" equal ] skipWhile ] ?
-"skipWhile empty" < "" > [ "" [ "a" equal ] skipWhile ] ?
-"skipWhile unicode" < "a😀" > [ "😀😀a😀" [ "😀" equal ] skipWhile ] ??
+.example "skipWhile prefix" < "baa" > "aaabaa" [ "a" equal ] skipWhile ;
+
+.test "skipWhile none" < "baa" > "baa" [ "a" equal ] skipWhile ;
+
+.test "skipWhile all" < "" > "aaa" [ "a" equal ] skipWhile ;
+
+.test "skipWhile empty" < "" > "" [ "a" equal ] skipWhile ;
+
+.example "skipWhile unicode" < "a😀" > "😀😀a😀" [ "😀" equal ] skipWhile ;
 
 '' Splits the string on LF or CRLF line endings; returns an empty array for an empty string.
-.lines ( Str -- ( Array Str ) ) [
+..def lines ( Str -- ( Array Str ) )
   dup isEmpty [ drop <> ] [ "\r\n" "\n" replaceAll "\n" split ] if
-] ::
+;
 
-"lines lf" < < "a" "b" "c" > > [ "a\nb\nc" lines ] ??
-"lines crlf" < < "a" "b" "c" > > [ "a\r\nb\r\nc" lines ] ?
-"lines mixed" < < "a" "b" "c" > > [ "a\r\nb\nc" lines ] ?
-"lines single" < < "hello" > > [ "hello" lines ] ?
-"lines empty" < <> > [ "" lines ] ??
+.example "lines lf" < < "a" "b" "c" > > "a\nb\nc" lines ;
+
+.test "lines crlf" < < "a" "b" "c" > > "a\r\nb\r\nc" lines ;
+
+.test "lines mixed" < < "a" "b" "c" > > "a\r\nb\nc" lines ;
+
+.test "lines single" < < "hello" > > "hello" lines ;
+
+.example "lines empty" < <> > "" lines ;
 
 '' Splits the string on whitespace, filtering out empty strings.
-.words ( Str -- ( Array Str ) ) [
+..def words ( Str -- ( Array Str ) )
   toChars "" [ dup trim isEmpty [ drop " " ] [ ] if concat ] fold
   " " split [ isEmpty ] reject
-] ::
+;
 
-"words mixed whitespace" < < "a" "b" "c" > > [ "  a \t b\nc  " words ] ??
-"words empty" < <> > [ "" words ] ??
-"words whitespace only" < <> > [ "  \t\n\r  " words ] ?
-"words single" < < "hello" > > [ "hello" words ] ?
-"words unicode" < < "café" "漢字" "😀" > > [ "  café \t 漢字\n😀  " words ] ?
+.example "words mixed whitespace" < < "a" "b" "c" > > "  a \t b\nc  " words ;
+
+.example "words empty" < <> > "" words ;
+
+.test "words whitespace only" < <> > "  \t\n\r  " words ;
+
+.test "words single" < < "hello" > > "hello" words ;
+
+.test "words unicode" < < "café" "漢字" "😀" > > "  café \t 漢字\n😀  " words ;
 
 '' Safe code-unit lookup at index.
-.charAt ( Str Num -- ( Maybe Str ) ) [ [ Just ] Nothing str_char_at ] ::
+..def charAt ( Str Num -- ( Maybe Str ) ) [ Just ] Nothing str_char_at ;
 
-.str_char_at ( Str Num ( Str -- a ) a -- a ) **
+.foreign str_char_at ( Str Num ( Str -- a ) a -- a ) ;
 
-"charAt in bounds" < "e" Just > [ "hello" 1 charAt ] ??
-"charAt out of bounds" < Nothing > [ "hello" 9 charAt ] ??
+.example "charAt in bounds" < "e" Just > "hello" 1 charAt ;
+
+.example "charAt out of bounds" < Nothing > "hello" 9 charAt ;
 
 '' First index of the upper substring in the lower string.
-.indexOf ( Str Str -- ( Maybe Num ) ) [ 0 indexOfFrom ] ::
+..def indexOf ( Str Str -- ( Maybe Num ) ) 0 indexOfFrom ;
 
-"indexOf hit" < 2 Just > [ "banana" "na" indexOf ] ??
-"indexOf miss" < Nothing > [ "banana" "xy" indexOf ] ??
+.example "indexOf hit" < 2 Just > "banana" "na" indexOf ;
+
+.example "indexOf miss" < Nothing > "banana" "xy" indexOf ;
 
 '' First index of the middle substring in the lower string starting at or after startIndex.
-.indexOfFrom ( Str Str Num -- ( Maybe Num ) ) [ [ Just ] Nothing str_index_of_from ] ::
+..def indexOfFrom ( Str Str Num -- ( Maybe Num ) ) [ Just ] Nothing str_index_of_from ;
 
-.str_index_of_from ( Str Str Num ( Num -- a ) a -- a ) **
+.foreign str_index_of_from ( Str Str Num ( Num -- a ) a -- a ) ;
 
-"indexOfFrom first" < 2 Just > [ "banana" "na" 0 indexOfFrom ] ?
-"indexOfFrom second" < 4 Just > [ "banana" "na" 3 indexOfFrom ] ??
-"indexOfFrom miss" < Nothing > [ "banana" "na" 5 indexOfFrom ] ??
-"indexOfFrom negative" < Nothing > [ "banana" "na" -1 indexOfFrom ] ?
-"indexOfFrom past end" < Nothing > [ "banana" "" 10 indexOfFrom ] ?
+.test "indexOfFrom first" < 2 Just > "banana" "na" 0 indexOfFrom ;
+
+.example "indexOfFrom second" < 4 Just > "banana" "na" 3 indexOfFrom ;
+
+.example "indexOfFrom miss" < Nothing > "banana" "na" 5 indexOfFrom ;
+
+.test "indexOfFrom negative" < Nothing > "banana" "na" -1 indexOfFrom ;
+
+.test "indexOfFrom past end" < Nothing > "banana" "" 10 indexOfFrom ;
 
 '' Last index of the upper substring in the lower string.
-.lastIndexOf ( Str Str -- ( Maybe Num ) ) [ [ Just ] Nothing str_last_index_of ] ::
+..def lastIndexOf ( Str Str -- ( Maybe Num ) ) [ Just ] Nothing str_last_index_of ;
 
-.str_last_index_of ( Str Str ( Num -- a ) a -- a ) **
+.foreign str_last_index_of ( Str Str ( Num -- a ) a -- a ) ;
 
-"lastIndexOf hit" < 4 Just > [ "banana" "na" lastIndexOf ] ??
-"lastIndexOf miss" < Nothing > [ "banana" "xy" lastIndexOf ] ??
+.example "lastIndexOf hit" < 4 Just > "banana" "na" lastIndexOf ;
+
+.example "lastIndexOf miss" < Nothing > "banana" "xy" lastIndexOf ;
 
 '' Reverses the string by Unicode code points.
-.reverse ( Str -- Str ) [ toChars reverseArr "" joinWith ] ::
+..def reverse ( Str -- Str ) toChars reverseArr "" joinWith ;
 
-"reverse" < "cba" > [ "abc" reverse ] ??
+.example "reverse" < "cba" > "abc" reverse ;
 
 '' Replaces the first occurrence of the middle substring with the top string.
-.replace ( Str Str Str -- Str ) [ str_replace ] ::
+..def replace ( Str Str Str -- Str ) str_replace ;
 
-.str_replace ( Str Str Str -- Str ) **
+.foreign str_replace ( Str Str Str -- Str ) ;
 
-"replace" < "a-b,c" > [ "a,b,c" "," "-" replace ] ??
+.example "replace" < "a-b,c" > "a,b,c" "," "-" replace ;
 
 '' Replaces every occurrence of the middle substring with the top string.
-.replaceAll ( Str Str Str -- Str ) [ str_replace_all ] ::
+..def replaceAll ( Str Str Str -- Str ) str_replace_all ;
 
-.str_replace_all ( Str Str Str -- Str ) **
+.foreign str_replace_all ( Str Str Str -- Str ) ;
 
-"replaceAll" < "a-b-c" > [ "a,b,c" "," "-" replaceAll ] ??
+.example "replaceAll" < "a-b-c" > "a,b,c" "," "-" replaceAll ;
 
 '' Joins an array of strings with the given separator.
-.joinWith ( ( Array Str ) Str -- Str ) [ intercalate ] ::
+..def joinWith ( ( Array Str ) Str -- Str ) intercalate ;
 
-"joinWith" < "a-b-c" > [ < "a" "b" "c" > "-" joinWith ] ??
+.example "joinWith" < "a-b-c" > < "a" "b" "c" > "-" joinWith ;
 
 '' First Unicode code point of the string, or 0 when empty.
-.firstCodePoint ( Str -- Num ) [ str_code_point_at ] ::
+..def firstCodePoint ( Str -- Num ) str_code_point_at ;
 
-.str_code_point_at ( Str -- Num ) **
+.foreign str_code_point_at ( Str -- Num ) ;
 
-"firstCodePoint ascii" < 65 > [ "A" firstCodePoint ] ??
-"firstCodePoint empty" < 0 > [ "" firstCodePoint ] ??
+.example "firstCodePoint ascii" < 65 > "A" firstCodePoint ;
+
+.example "firstCodePoint empty" < 0 > "" firstCodePoint ;
 
 '' Splits the string into Unicode code-point strings.
-.toChars ( Str -- ( Array Str ) ) [ str_to_chars ] ::
+..def toChars ( Str -- ( Array Str ) ) str_to_chars ;
 
-.str_to_chars ( Str -- ( Array Str ) ) **
+.foreign str_to_chars ( Str -- ( Array Str ) ) ;
 
-"toChars" < < "a" "漢" "b" > > [ "a漢b" toChars ] ??
+.example "toChars" < < "a" "漢" "b" > > "a漢b" toChars ;
 
 '' Builds a single-code-point string, or empty string when out of range.
-.fromCodePoint ( Num -- Str ) [ str_from_code_point ] ::
+..def fromCodePoint ( Num -- Str ) str_from_code_point ;
 
-.str_from_code_point ( Num -- Str ) **
+.foreign str_from_code_point ( Num -- Str ) ;
 
-"fromCodePoint" < "A" > [ 65 fromCodePoint ] ??
-"fromCodePoint invalid" < "" > [ -1 fromCodePoint ] ??
+.example "fromCodePoint" < "A" > 65 fromCodePoint ;
+
+.example "fromCodePoint invalid" < "" > -1 fromCodePoint ;
 
 '' Splits the string into an array of Unicode code points.
-.toCodePoints ( Str -- ( Array Num ) ) [ str_to_code_points ] ::
+..def toCodePoints ( Str -- ( Array Num ) ) str_to_code_points ;
 
-.str_to_code_points ( Str -- ( Array Num ) ) **
+.foreign str_to_code_points ( Str -- ( Array Num ) ) ;
 
-"toCodePoints" < < 97 28450 128512 > > [ "a漢😀" toCodePoints ] ??
-"toCodePoints empty" < <> > [ "" toCodePoints ] ?
+.example "toCodePoints" < < 97 28450 128512 > > "a漢😀" toCodePoints ;
+
+.test "toCodePoints empty" < <> > "" toCodePoints ;
 
 '' Builds a string from an array of valid Unicode code points.
-.fromCodePoints ( ( Array Num ) -- Str ) [ str_from_code_points ] ::
+..def fromCodePoints ( ( Array Num ) -- Str ) str_from_code_points ;
 
-.str_from_code_points ( ( Array Num ) -- Str ) **
+.foreign str_from_code_points ( ( Array Num ) -- Str ) ;
 
-"fromCodePoints" < "a漢😀" > [ < 97 28450 128512 > fromCodePoints ] ??
-"fromCodePoints empty" < "" > [ <> fromCodePoints ] ?
-"fromCodePoints skips invalid" < "AB" > [ < 65 -1 66 1114112 1.5 > fromCodePoints ] ?
+.example "fromCodePoints" < "a漢😀" > < 97 28450 128512 > fromCodePoints ;
+
+.test "fromCodePoints empty" < "" > <> fromCodePoints ;
+
+.test "fromCodePoints skips invalid" < "AB" > < 65 -1 66 1114112 1.5 > fromCodePoints ;
