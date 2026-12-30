@@ -1,0 +1,73 @@
+'' Human-readable Display formatting and template string interpolation with sequential `{}` and positional `{0}`/`{1}` placeholders.
+
+'' Human-readable string conversion (unlike Show, Str is returned unquoted and Int has no trailing `n`).
+..class Display a
+  .display ( a -- Str ) ;
+
+.impl Display Str
+  .display [ ] ;
+
+.foreign str_display_num ( Num -- Str ) ;
+
+.impl Display Num
+  .display str_display_num ;
+
+.foreign str_display_int ( Int -- Str ) ;
+
+.impl Display Int
+  .display str_display_int ;
+
+.impl Display Bool
+  .display [ [ "true" ] [ "false" ] if ] ;
+
+.foreign str_format ( ( Array Str ) Str -- Str ) ;
+.foreign str_format1 ( Str Str -- Str ) ;
+.foreign str_format2 ( Str Str Str -- Str ) ;
+.foreign str_format3 ( Str Str Str Str -- Str ) ;
+.foreign str_format4 ( Str Str Str Str Str -- Str ) ;
+
+'' Formats a template string using an array of string arguments.
+'' Supports `{}` (sequential), `{0}`/`{1}` (0-based positional, reusable/reorderable), and `{{`/`}}` escapes.
+..def fmtAll ( ( Array Str ) Str -- Str ) str_format ;
+
+'' Formats a template string with 1 Display argument from below the template.
+..def fmt ( Display a => a Str -- Str )
+  [ display ] dip str_format1 ;
+
+'' Formats a template string with 2 Display arguments from below the template (bottom = {0}, top = {1}).
+..def fmt2 ( Display a, Display b => a b Str -- Str )
+  [ [ display ] [ display ] bis ] dip str_format2 ;
+
+'' Formats a template string with 3 Display arguments from below the template (bottom = {0} .. top = {2}).
+..def fmt3 ( Display a, Display b, Display c => a b c Str -- Str )
+  [ [ display ] dip2 [ display ] dip display ] dip str_format3 ;
+
+'' Formats a template string with 4 Display arguments from below the template (bottom = {0} .. top = {3}).
+..def fmt4 ( Display a, Display b, Display c, Display d => a b c d Str -- Str )
+  [ [ [ display ] [ display ] bis ] dip2 [ display ] [ display ] bis ] dip str_format4 ;
+
+' --------------------------------------------------------------------------------------------------
+' Checks
+.example "fmt single" < "Ошибка 404" > 404 "Ошибка {}" fmt ;
+
+.example "fmt unquoted string" < "/people/alice" > "alice" "/people/{}" fmt ;
+
+.example "fmt2 sequential" < "[1 / 10]" > 1 10 "[{} / {}]" fmt2 ;
+
+.example "fmt2 positional reorder" < "10 of 1" > 1 10 "{1} of {0}" fmt2 ;
+
+.example "fmt2 positional reuse" < "hi = hi" > "hi" 0 "{0} = {0}" fmt2 ;
+
+.example "fmt3 mixed types" < "n=42 ok=true id=7" > 42 true 7n "n={} ok={} id={}" fmt3 ;
+
+.example "fmt4" < "a-b-c-d" > "a" "b" "c" "d" "{}-{}-{}-{}" fmt4 ;
+
+.example "fmtAll" < "a + b = c" > < "a" "b" "c" > "{} + {} = {}" fmtAll ;
+
+.test "fmt escapes braces" < "{x}" > "x" "{{{}}}" fmt ;
+
+.test "fmt single pass no re-interpolation" < "{1} boom" > "{1}" "boom" "{} {}" fmt2 ;
+
+.test "fmt preserves unknown and out of range placeholders" < "{foo} {5} a {}" > "a" "{foo} {5} {} {}" fmt ;
+
+.test "fmt handles nested literal brace around placeholder" < "{foo bar}" > "bar" "{foo {0}}" fmt ;

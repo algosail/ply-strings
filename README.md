@@ -2,6 +2,8 @@
 
 String operations: prefix/suffix checks, trimming, padding, splitting, slicing, search, replacement, and Unicode code-point helpers.
 
+- [Format](#plylangstringsformat)
+
 ### Words
 
 #### `.def length ( Str -- Num ) ;`
@@ -316,5 +318,64 @@ Builds a string from an array of valid Unicode code points.
 
 ```ply
 < 97 28450 128512 > fromCodePoints  ' => "a漢😀"
+```
+
+### Re-exports
+
+- [Format](#plylangstringsformat): `Display`, `display`, `fmt`, `fmt2`, `fmt3`, `fmt4`, `fmtAll`
+
+---
+
+## @plylang/strings/Format
+
+Human-readable Display formatting and template string interpolation with sequential `{}` and positional `{0}`/`{1}` placeholders.
+
+### Classes
+
+#### `.class Display a ;`
+
+Human-readable string conversion (unlike Show, Str is returned unquoted and Int has no trailing `n`).
+
+- `.display ( Display a => a -- Str )`
+
+### Instances
+
+- `Display Str`
+- `Display Num`
+- `Display Int`
+- `Display Bool`
+
+### Words
+
+#### `.def fmtAll ( ( Array Str ) Str -- Str ) ;`
+
+Formats a template string using an array of string arguments.
+Supports `{}` (sequential), `{0}`/`{1}` (0-based positional, reusable/reorderable), and `{{`/`}}` escapes.
+
+#### `.def fmt ( Display a => a Str -- Str ) ;`
+
+Formats a template string with 1 Display argument from below the template.
+
+#### `.def fmt2 ( Display a, Display b => a b Str -- Str ) ;`
+
+Formats a template string with 2 Display arguments from below the template (bottom = {0}, top = {1}).
+
+#### `.def fmt3 ( Display a, Display b, Display c => a b c Str -- Str ) ;`
+
+Formats a template string with 3 Display arguments from below the template (bottom = {0} .. top = {2}).
+
+#### `.def fmt4 ( Display a, Display b, Display c, Display d => a b c d Str -- Str ) ;`
+
+Formats a template string with 4 Display arguments from below the template (bottom = {0} .. top = {3}).
+
+```ply
+404 "Ошибка {}" fmt                    ' => "Ошибка 404"
+"alice" "/people/{}" fmt               ' => "/people/alice"
+1 10 "[{} / {}]" fmt2                  ' => "[1 / 10]"
+1 10 "{1} of {0}" fmt2                 ' => "10 of 1"
+"hi" 0 "{0} = {0}" fmt2                ' => "hi = hi"
+42 true 7n "n={} ok={} id={}" fmt3     ' => "n=42 ok=true id=7"
+"a" "b" "c" "d" "{}-{}-{}-{}" fmt4     ' => "a-b-c-d"
+< "a" "b" "c" > "{} + {} = {}" fmtAll  ' => "a + b = c"
 ```
 

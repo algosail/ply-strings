@@ -2,6 +2,7 @@
 
 .use "@plylang/prelude" equal concat fold intercalate max reject reverse .reverseArr ;
 .use "@plylang/maybe" Maybe Just Nothing ;
+..use "Format" Display display fmt fmt2 fmt3 fmt4 fmtAll ;
 
 '' Number of UTF-16 code units in the string.
 ..def length ( Str -- Num ) str_length ;
